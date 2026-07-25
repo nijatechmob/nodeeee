@@ -87,7 +87,6 @@ const loginuser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // validation
     if (!email || !password) {
       return res.status(400).json({
         success: false,
@@ -95,7 +94,6 @@ const loginuser = async (req, res) => {
       });
     }
 
-    // find user
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -105,7 +103,6 @@ const loginuser = async (req, res) => {
       });
     }
 
-    // compare password
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
@@ -115,7 +112,6 @@ const loginuser = async (req, res) => {
       });
     }
 
-    // create token
     const token = jwt.sign(
       {
         userId: user.userId,
@@ -128,21 +124,19 @@ const loginuser = async (req, res) => {
       }
     );
 
-return res.status(200).json({
-  success: true,
-  message: "Login successful",
-  token,
-  data: [
-    {
-      userId: user.userId,
-      name: user.name,
-      email: user.email,
-      mobileNumber: user.mobileNumber,
-      roleId: user.roleId,
-      roleName: user.roleName,
-    },
-  ],
-});
+    return res.status(200).json({
+      success: true,
+      message: "Login successful",
+      token,
+      data: {
+        userId: user.userId,
+        name: user.name,
+        email: user.email,
+        mobileNumber: user.mobileNumber,
+        roleId: user.roleId,
+        roleName: user.roleName,
+      },
+    });
   } catch (error) {
     return res.status(500).json({
       success: false,
