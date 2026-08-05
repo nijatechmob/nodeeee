@@ -3,8 +3,9 @@ const express = require("express");
 const app = express();
 
 app.use(express.json());
-
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api/user", require("./routes/userRoutes"));
 app.use("/api/roles", require("./routes/roleRoutes"));
 app.use("/api/items", require("./routes/itemRoutes"));
+app.use("/api/image", require("./routes/uploadRoutes"));
 module.exports = app;
