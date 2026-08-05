@@ -12,7 +12,7 @@ const addItem = async (req, res) => {
       notes,
     });
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
       message: "Item Added Successfully",
       data: item,
@@ -42,21 +42,17 @@ const getItems = async (req, res) => {
 };
 
 
-
 const updateItem = async (req, res) => {
   try {
-    const { itemId, title, address, ingredients, notes } = req.body;
+    const { itemId, title, image, address, ingredients, notes } = req.body;
 
     const updateData = {
       title,
+      image,
       address,
       ingredients,
       notes,
     };
-
-    if (req.file) {
-      updateData.image = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
-    }
 
     const item = await Item.findOneAndUpdate(
       { itemId },
@@ -71,7 +67,7 @@ const updateItem = async (req, res) => {
       });
     }
 
-    res.json({
+    res.status(200).json({
       success: true,
       message: "Item Updated Successfully",
       data: item,
